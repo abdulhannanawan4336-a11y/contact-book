@@ -1,0 +1,66 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Node {
+    string name;
+    Node* next;
+};
+
+Node* head = nullptr;
+
+void addContact() {
+    string name;
+    cout << "Enter contact name: ";
+    cin.ignore();
+    getline(cin, name);
+    Node* node = new Node{name, head};
+    head = node;
+    cout << "Contact added.\n";
+}
+
+void deleteContact() {
+    string name;
+    cout << "Enter name to delete: ";
+    cin.ignore();
+    getline(cin, name);
+    Node* curr = head;
+    Node* prev = nullptr;
+    while (curr) {
+        if (curr->name == name) {
+            if (prev) prev->next = curr->next;
+            else head = curr->next;
+            delete curr;
+            cout << "Contact deleted.\n";
+            return;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+    cout << "Contact not found.\n";
+}
+
+void showContacts() {
+    if (!head) {
+        cout << "No contacts.\n";
+        return;
+    }
+    Node* curr = head;
+    int i = 1;
+    while (curr) {
+        cout << i++ << ". " << curr->name << "\n";
+        curr = curr->next;
+    }
+}
+
+int main() {
+    int choice;
+    do {
+        cout << "\n1. Add Contact\n2. Delete Contact\n3. Show Contacts\n0. Exit\nChoice: ";
+        cin >> choice;
+        if (choice == 1) addContact();
+        else if (choice == 2) deleteContact();
+        else if (choice == 3) showContacts();
+    } while (choice != 0);
+    return 0;
+}
